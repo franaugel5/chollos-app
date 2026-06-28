@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChollOS — Panel de administración</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFBF5; --ink:#2D1B4E; --magenta:#FF2D6E; --magenta-dark:#D4144F;
+    --yellow:#FFD23F; --mint:#00C896; --card:#FFFFFF; --line:#F1E8DC; --muted:#8A7E9C;
+    --danger:#E5484D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);}
+  h1,.brand,.btn{font-family:'Fredoka',sans-serif;}
+  a{color:var(--magenta);text-decoration:none;}
+
+  header{background:#fff;border-bottom:1px solid var(--line);padding:16px 24px;display:flex;justify-content:space-between;align-items:center;}
+  .brand{font-size:22px;font-weight:700;color:var(--magenta);}
+  .brand span{color:var(--ink);}
+
+  .wrap{max-width:720px;margin:0 auto;padding:28px 20px 60px;}
+  h1{font-size:22px;margin-bottom:6px;}
+  .sub{font-size:13.5px;color:var(--muted);margin-bottom:22px;line-height:1.5;}
+
+  .panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:24px;}
+  label{font-size:13px;font-weight:600;display:block;margin-bottom:6px;}
+  .hint{font-size:11.5px;color:var(--muted);margin-bottom:14px;}
+  input[type=text]{
+    width:100%;padding:11px 14px;border:1.5px solid var(--line);border-radius:10px;
+    font-size:14px;font-family:'Inter',sans-serif;outline:none;margin-bottom:16px;
+  }
+  input[type=text]:focus{border-color:var(--magenta);}
+  .btn{
+    background:var(--magenta);color:#fff;border:none;border-radius:10px;
+    padding:12px 22px;font-size:14px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{background:var(--magenta-dark);}
+  .btn:disabled{background:#D9CDEA;cursor:not-allowed;}
+  .btn-secondary{background:transparent;color:var(--danger);border:1px solid var(--danger);padding:6px 12px;font-size:12px;}
+
+  .msg{padding:10px 14px;border-radius:10px;font-size:13px;margin-bottom:16px;display:none;}
+  .msg.error{background:#FDEDEE;color:var(--danger);display:block;}
+  .msg.success{background:#E6FAF4;color:#067A5A;display:block;}
+
+  .preview{display:flex;gap:14px;align-items:flex-start;padding:14px;background:var(--bg);border-radius:12px;margin-top:4px;}
+  .preview img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:#eee;flex-shrink:0;}
+  .preview .info b{font-size:13.5px;display:block;margin-bottom:4px;}
+  .preview .info span{font-size:13px;color:var(--magenta-dark);font-weight:700;}
+
+  .lista-item{
+    display:flex;gap:12px;align-items:center;padding:12px;border:1px solid var(--line);
+    border-radius:12px;margin-bottom:10px;background:#fff;
+  }
+  .lista-item img{width:48px;height:48px;border-radius:8px;object-fit:cover;background:#eee;flex-shrink:0;}
+  .lista-item .info{flex:1;min-width:0;}
+  .lista-item .info b{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .lista-item .info span{font-size:12.5px;color:var(--magenta-dark);font-weight:700;}
+
+  .spinner{width:14px;height:14px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite;}
+  @keyframes spin{to{transform:rotate(360deg);}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Chol<span>lOS</span> · admin</div>
+  <a href="/" target="_blank">Ver vitrina pública →</a>
+</header>
+
+<div class="wrap">
+  <h1>Agregar producto desde Mercado Libre</h1>
+  <p class="sub">
+    Pegá el link de la publicación de Mercado Libre. Vamos a traer automáticamente el título, precio e imagen.
+    Después pegá tu <b>link de afiliado</b> (el que generás desde la barra de afiliados de ML) para que las ventas se atribuyan a tu cuenta.
+  </p>
+
+  <div class="panel">
+    <div id="msg" class="msg"></div>
+
+    <label for="linkML">Link del producto en Mercado Libre</label>
+    <input type="text" id="linkML" placeholder="https://www.mercadolibre.com.ar/p/MLA12345678">
+    <div class="hint">Pegá el link tal como aparece en la barra del navegador al ver el producto.</div>
+
+    <label for="linkAfiliado">Tu link de afiliado (opcional, pero recomendado)</label>
+    <input type="text" id="linkAfiliado" placeholder="https://www.mercadolibre.com.ar/sec/XXXXXXX">
+    <div class="hint">Si lo dejás vacío, se usará el link normal del producto (sin comisión para vos).</div>
+
+    <button class="btn" id="btnAgregar" onclick="agregarProducto()">
+      ✨ Buscar y agregar producto
+    </button>
+  </div>
+
+  <h1 style="font-size:18px;margin-bottom:14px;">Productos cargados</h1>
+  <div id="lista"></div>
+</div>
+
+<script>
+const msg = document.getElementById('msg');
+
+function mostrarMsg(texto, tipo){
+  msg.textContent = texto;
+  msg.className = 'msg ' + tipo;
+}
+
+function limpiarMsg(){
+  msg.className = 'msg';
+}
+
+async function agregarProducto(){
+  const link = document.getElementById('linkML').value.trim();
+  const linkAfiliado = document.getElementById('linkAfiliado').value.trim();
+  const btn = document.getElementById('btnAgregar');
+
+  limpiarMsg();
+
+  if(!link){
+    mostrarMsg('Pegá un link de Mercado Libre primero.', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span> Buscando en Mercado Libre...';
+
+  try{
+    const resp = await fetch('/api/productos', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({ link, linkAfiliado })
+    });
+    const data = await resp.json();
+
+    if(!resp.ok){
+      mostrarMsg(data.error || 'Algo salió mal.', 'error');
+      return;
+    }
+
+    mostrarMsg('¡Producto agregado! Ya aparece en tu vitrina.', 'success');
+    document.getElementById('linkML').value = '';
+    document.getElementById('linkAfiliado').value = '';
+    cargarLista();
+  }catch(err){
+    mostrarMsg('No pudimos conectar con el servidor. Probá de nuevo.', 'error');
+  }finally{
+    btn.disabled = false;
+    btn.innerHTML = '✨ Buscar y agregar producto';
+  }
+}
+
+async function eliminarProducto(id){
+  if(!confirm('¿Eliminar este producto de la vitrina?')) return;
+  await fetch('/api/productos/' + id, { method: 'DELETE' });
+  cargarLista();
+}
+
+function formatear(n){ return Number(n).toLocaleString('es-AR'); }
+
+async function cargarLista(){
+  const resp = await fetch('/api/productos');
+  const productos = await resp.json();
+  const lista = document.getElementById('lista');
+
+  if(productos.length === 0){
+    lista.innerHTML = '<p style="color:#8A7E9C;font-size:13px;">Todavía no agregaste ningún producto.</p>';
+    return;
+  }
+
+  lista.innerHTML = productos.map(p => `
+    <div class="lista-item">
+      <img src="${p.imagen || ''}" alt="">
+      <div class="info">
+        <b>${p.titulo}</b>
+        <span>$${formatear(p.precio)}</span>
+      </div>
+      <button class="btn btn-secondary" onclick="eliminarProducto('${p.id}')">Eliminar</button>
+    </div>
+  `).join('');
+}
+
+cargarLista();
+</script>
+
+</body>
+</html>

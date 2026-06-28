@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChollOS — Las mejores ofertas de Mercado Libre, en un solo lugar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FFFBF5; --ink:#2D1B4E; --magenta:#FF2D6E; --magenta-dark:#D4144F;
+    --yellow:#FFD23F; --mint:#00C896; --card:#FFFFFF; --line:#F1E8DC; --muted:#8A7E9C;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;}
+  h1,h2,.brand{font-family:'Fredoka',sans-serif;}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+
+  .announce{background:var(--ink);color:var(--yellow);text-align:center;font-size:13px;font-weight:600;padding:7px 12px;}
+  header{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50;}
+  .header-inner{max-width:1180px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:18px;}
+  .brand{font-size:26px;font-weight:700;color:var(--magenta);white-space:nowrap;}
+  .brand span{color:var(--ink);}
+  .search-box{flex:1;display:flex;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:30px;padding:9px 16px;gap:8px;}
+  .search-box input{border:none;background:transparent;outline:none;width:100%;font-size:14px;color:var(--ink);font-family:'Inter',sans-serif;}
+
+  .hero{max-width:1180px;margin:18px auto 0;padding:0 20px;}
+  .flash{background:linear-gradient(120deg,var(--magenta) 0%, #FF6B9D 100%);border-radius:20px;padding:26px 28px;color:#fff;}
+  .flash h1{font-size:26px;}
+  .flash p{font-size:14px;margin-top:6px;opacity:.92;font-weight:500;}
+
+  .section{max-width:1180px;margin:0 auto;padding:32px 20px 8px;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:16px;}
+  .section-head h2{font-size:20px;}
+
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(3,1fr);}}
+  @media (max-width:680px){.grid{grid-template-columns:repeat(2,1fr);gap:10px;}}
+
+  .card{background:var(--card);border-radius:16px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .15s, box-shadow .15s;position:relative;}
+  .card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(45,27,78,.10);}
+  .card-img{position:relative;aspect-ratio:1/1;background:#F5F0FA;overflow:hidden;}
+  .card-img img{width:100%;height:100%;object-fit:cover;}
+  .badge-off{position:absolute;top:8px;left:8px;background:var(--ink);color:var(--yellow);font-size:11px;font-weight:700;padding:3px 8px;border-radius:6px;font-family:'Fredoka',sans-serif;}
+  .card-body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:6px;flex:1;}
+  .card-title{font-size:13px;font-weight:500;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px;}
+  .price-row{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;}
+  .price{font-size:19px;font-weight:700;color:var(--magenta-dark);font-family:'Fredoka',sans-serif;}
+  .price-old{font-size:12.5px;color:var(--muted);text-decoration:line-through;}
+  .meta-row{display:flex;align-items:center;justify-content:space-between;margin-top:2px;}
+  .sold-tag{font-size:10.5px;color:var(--mint);font-weight:600;}
+  .buy-btn{margin-top:8px;background:var(--ink);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:13px;text-align:center;padding:10px 0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;}
+  .buy-btn:hover{background:var(--magenta);}
+  .ml-tag{font-size:10px;color:var(--muted);text-align:center;margin-top:5px;}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--muted);}
+  .empty a{color:var(--magenta);font-weight:700;}
+
+  footer{margin-top:48px;background:var(--ink);color:#E5DEF2;padding:36px 20px 20px;}
+  .footer-inner{max-width:1180px;margin:0 auto;}
+  .footer-inner .brand{color:var(--yellow);font-size:22px;margin-bottom:8px;}
+  .footer-inner .brand span{color:#fff;}
+  .disclosure{font-size:12px;line-height:1.6;color:#B5A8CC;max-width:680px;margin-top:10px;}
+  .footer-bottom{margin-top:24px;padding-top:16px;border-top:1px solid rgba(255,255,255,.1);font-size:11.5px;color:#8A7EA8;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;}
+  .admin-link{font-size:11px;color:#6B5F87;}
+</style>
+</head>
+<body>
+
+<div class="announce">🛍️ Encontramos las mejores ofertas de Mercado Libre para vos — comprás directo y seguro en ML</div>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">Chol<span>lOS</span></div>
+    <div class="search-box">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input type="text" id="buscador" placeholder="Buscar ofertas...">
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="flash">
+    <h1>Ofertas recomendadas hoy</h1>
+    <p>Seleccionamos los mejores precios de Mercado Libre. Comprás en su sitio, con su garantía.</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-head"><h2>🔥 Todas las ofertas</h2></div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none;">
+    Todavía no hay productos cargados.<br>
+    <a href="/admin.html">Ir al panel de administración →</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="brand">Chol<span>lOS</span></div>
+    <p class="disclosure">
+      ChollOS es un sitio independiente que recomienda productos publicados en Mercado Libre.
+      Al hacer clic en "Ver oferta" serás redirigido al sitio oficial de Mercado Libre para completar tu compra de forma segura.
+      Como parte del Programa de Afiliados de Mercado Libre, podemos recibir una comisión por las compras realizadas a través de nuestros enlaces, sin costo adicional para vos.
+    </p>
+    <div class="footer-bottom">
+      <span>© 2026 ChollOS</span>
+      <a class="admin-link" href="/admin.html">Panel de administración</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+let todosLosProductos = [];
+
+function calcOff(precio, anterior){
+  if(!anterior || anterior <= precio) return null;
+  return Math.round(100 - (precio/anterior*100));
+}
+
+function formatear(n){
+  return Number(n).toLocaleString('es-AR');
+}
+
+function cardHTML(p){
+  const off = calcOff(p.precio, p.precioAnterior);
+  const imagen = p.imagen || 'https://via.placeholder.com/500x500?text=Sin+imagen';
+  return `
+    <a class="card" href="${p.linkAfiliado}" target="_blank" rel="noopener sponsored">
+      <div class="card-img">
+        ${off ? `<span class="badge-off">-${off}%</span>` : ''}
+        <img src="${imagen}" alt="${p.titulo}" loading="lazy">
+      </div>
+      <div class="card-body">
+        <div class="card-title">${p.titulo}</div>
+        <div class="price-row">
+          <span class="price">$${formatear(p.precio)}</span>
+          ${p.precioAnterior ? `<span class="price-old">$${formatear(p.precioAnterior)}</span>` : ''}
+        </div>
+        <div class="meta-row">
+          <span class="sold-tag">${p.vendidos || ''}</span>
+        </div>
+        <div class="buy-btn">
+          Ver oferta
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </div>
+        <div class="ml-tag">Comprás seguro en Mercado Libre ↗</div>
+      </div>
+    </a>
+  `;
+}
+
+function render(lista){
+  const grid = document.getElementById('grid');
+  const empty = document.getElementById('empty');
+  if(lista.length === 0){
+    grid.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+  grid.innerHTML = lista.map(cardHTML).join('');
+}
+
+async function cargarProductos(){
+  try{
+    const resp = await fetch('/api/productos');
+    todosLosProductos = await resp.json();
+    render(todosLosProductos);
+  }catch(err){
+    document.getElementById('grid').innerHTML = '<p style="padding:20px;color:#999;">No pudimos cargar los productos. Intentá recargar la página.</p>';
+  }
+}
+
+document.getElementById('buscador').addEventListener('input', (e) => {
+  const q = e.target.value.toLowerCase();
+  render(todosLosProductos.filter(p => p.titulo.toLowerCase().includes(q)));
+});
+
+cargarProductos();
+</script>
+
+</body>
+</html>

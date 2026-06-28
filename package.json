@@ -1,0 +1,13 @@
+{
+  "name": "chollos-app",
+  "version": "1.0.0",
+  "description": "Vitrina de ofertas de Mercado Libre con panel de administración para agregar productos por link, vía afiliados de Mercado Libre.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "ISC"
+}
